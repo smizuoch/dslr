@@ -1,5 +1,7 @@
 *This project has been created as part of the 42 curriculum by smizuoch.*
 
+[日本語](README.ja.md)
+
 # dslr: Data Science × Logistic Regression
 
 ## Description
