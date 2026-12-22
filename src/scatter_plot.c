@@ -1,0 +1,89 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   scatter_plot.c                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: smizuoch <smizuoch@student.42tokyo.jp>     +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/23 01:44:19 by smizuoch          #+#    #+#             */
+/*   Updated: 2026/12/23 01:44:19 by smizuoch         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "svg.h"
+#include <math.h>
+#include <stdlib.h>
+
+#define OUT "scatter_plot.svg"
+
+/* Puts in p the two features with the strongest correlation, returns it. */
+static double	most_similar(const t_table *t, const size_t *col, size_t n,
+	t_scatter *p)
+{
+	size_t	i;
+	size_t	j;
+	double	r;
+	double	best;
+
+	best = 0;
+	i = 0;
+	while (i < n)
+	{
+		j = i + 1;
+		while (j < n)
+		{
+			r = stat_pearson(t, col[i], col[j]);
+			if (fabs(r) > fabs(best))
+			{
+				best = r;
+				p->cx = col[i];
+				p->cy = col[j];
+			}
+			j++;
+		}
+		i++;
+	}
+	return (best);
+}
+
+static void	draw(const t_table *t, const t_scatter *p)
+{
+	FILE	*f;
+
+	f = svg_open(OUT, 820, 630);
+	svg_legend(f, t, 60, 28);
+	svg_scatter(f, t, p);
+	svg_frame(f, p->box, false);
+	svg_text(f, (t_text){420, 608, 15, "middle"}, t->header[p->cx]);
+	fputs("<g transform=\"rotate(-90 40 320)\">", f);
+	svg_text(f, (t_text){40, 320, 15, "middle"}, t->header[p->cy]);
+	fputs("</g>\n", f);
+	svg_close(f, OUT);
+	svg_show(OUT);
+}
+
+int	main(int ac, char **av)
+{
+	t_table		t;
+	size_t		*col;
+	size_t		n;
+	t_scatter	p;
+	double		r;
+
+	if (ac != 2)
+		die("usage", "scatter_plot dataset_train.csv");
+	t = table_load(av[1]);
+	if (!t.n_houses)
+		die(av[1], "no value in \"" HOUSE_COLUMN "\"");
+	col = table_features(&t, &n);
+	if (n < 2)
+		die(av[1], "needs at least two features");
+	p = (t_scatter){col[0], col[1], {60, 60, 720, 520}, 5};
+	r = most_similar(&t, col, n, &p);
+	printf("Most similar features: %s / %s (correlation %.4f)\n",
+		t.header[p.cx], t.header[p.cy], r);
+	draw(&t, &p);
+	free(col);
+	table_free(&t);
+	return (0);
+}

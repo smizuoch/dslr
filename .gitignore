@@ -216,3 +216,19 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# PDF
+*.pdf
+
+# dslr (C build and generated files)
+/obj/
+/describe
+/histogram
+/scatter_plot
+/pair_plot
+/logreg_train
+/logreg_predict
+/*.svg
+
+/weights.csv
+/houses.csv
