@@ -12,7 +12,6 @@
 
 #include "logreg.h"
 #include <math.h>
-#include <stdlib.h>
 #include <string.h>
 
 double	dot(const double *a, const double *b, size_t n)
@@ -63,7 +62,7 @@ double	cost(const t_set *s, size_t house, const double *theta)
 }
 
 /* grad[j] = sum((h - y) * x[j]), with h = 1 / (1 + e^(-theta . x)) */
-static void	gradient(const t_set *s, size_t house, const double *theta,
+void	gradient(const t_set *s, size_t house, const double *theta,
 	double *grad)
 {
 	const double	*x;
@@ -85,27 +84,4 @@ static void	gradient(const t_set *s, size_t house, const double *theta,
 		}
 		i++;
 	}
-}
-
-/* Batch gradient descent for "is this student in this house or not". */
-void	train(const t_set *s, size_t house, double *theta)
-{
-	double	*grad;
-	size_t	it;
-	size_t	j;
-
-	grad = xcalloc(s->n, sizeof(*grad));
-	it = 0;
-	while (it < ITERATIONS)
-	{
-		gradient(s, house, theta, grad);
-		j = 0;
-		while (j < s->n)
-		{
-			theta[j] -= LEARNING_RATE * grad[j] / s->m;
-			j++;
-		}
-		it++;
-	}
-	free(grad);
 }

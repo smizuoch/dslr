@@ -7,9 +7,10 @@ HEADERS = src/dslr.h src/svg.h src/logreg.h
 
 COMMON  = obj/util.o obj/csv_split.o obj/csv_load.o obj/parse_numbers.o \
           obj/parse_houses.o obj/table.o obj/sample.o obj/stats.o \
-          obj/stats_compare.o
+          obj/stats_compare.o obj/stats_shape.o
 SVG     = obj/svg.o obj/svg_util.o obj/svg_histogram.o obj/svg_scatter.o
-TRAIN   = obj/model.o obj/train_set.o obj/descent.o obj/weights.o
+TRAIN   = obj/model.o obj/train_set.o obj/descent.o obj/optim.o obj/shuffle.o \
+          obj/train.o obj/weights.o
 
 all: $(BINS)
 

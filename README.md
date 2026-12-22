@@ -15,11 +15,11 @@ only the standard C library, POSIX and `libm`:
 
 | Program | Purpose |
 |---|---|
-| `describe` | Prints count, mean, std, min, quartiles and max of every numerical feature |
+| `describe` | Prints count, mean, std, min, quartiles, max and six more statistics (bonus) of every numerical feature |
 | `histogram` | Shows which course has the same score distribution in all four houses |
 | `scatter_plot` | Shows the two most similar features |
 | `pair_plot` | Shows every pair of features, to choose the ones worth training on |
-| `logreg_train` | Trains a one-vs-all logistic regression with gradient descent |
+| `logreg_train` | Trains a one-vs-all logistic regression with gradient descent, or one of three other optimizers (bonus) |
 | `logreg_predict` | Predicts the house of new students |
 
 The statistics, the training and the plots are all implemented by hand.
@@ -53,6 +53,13 @@ make re       # rebuild everything
 ./logreg_predict datasets/dataset_test.csv weights.csv
 ```
 
+`logreg_train` accepts an optional second argument, the optimizer: `batch`
+(default), `sgd`, `minibatch` or `adam`.
+
+```sh
+./logreg_train datasets/dataset_train.csv adam
+```
+
 Output files are written in the current directory. Each plot program writes an
 SVG file (`histogram.svg`, `scatter_plot.svg`, `pair_plot.svg`) and opens it
 with `xdg-open`. Set `DSLR_NO_OPEN=1` to only write the file.
@@ -63,7 +70,7 @@ Training prints the cost of each model before and after gradient descent:
 
 ```
 $> ./logreg_train datasets/dataset_train.csv
-1600 students, 10 features
+1600 students, 10 features, optimizer: batch
   Gryffindor   cost 0.6931 -> 0.0436
   Hufflepuff   cost 0.6931 -> 0.0595
   Ravenclaw    cost 0.6931 -> 0.0686
@@ -141,6 +148,33 @@ Logistic regression only answers yes or no, so one model is trained per house
 probability. As `g` is increasing, comparing `theta . x` directly gives the same
 answer.
 
+### 5. Other optimizers (bonus)
+
+They minimize the same cost, but do not wait to see all the students before
+moving the weights. The students are shuffled before each epoch (one pass over
+all of them), and the learning rate decreases from one epoch to the next.
+
+| Optimizer | Students per step | Epochs | Initial learning rate |
+|---|---|---|---|
+| `batch` | all | 3000 | 0.5 (constant) |
+| `sgd` | 1 | 50 | 0.05 |
+| `minibatch` | 32 | 100 | 0.5 |
+| `adam` | 32 | 50 | 0.02 |
+
+- **Stochastic gradient descent** moves after every student. The steps are
+  noisy but very cheap.
+- **Mini-batch gradient descent** averages the gradient over 32 students, which
+  reduces the noise.
+- **Adam** also keeps moving averages of the gradient and of its square, and
+  uses them to adapt the step size to each weight.
+
+### 6. Additional statistics (bonus)
+
+`describe` also prints the number of missing values, the variance, the range,
+the interquartile range (IQR), the skewness (asymmetry) and the excess kurtosis
+(weight of the tails, 0 for a normal distribution). The last two use the same
+bias-corrected formulas as pandas.
+
 ## Design decisions
 
 - **SVG plots written by hand.** They need no plotting library, stay sharp when
@@ -181,6 +215,9 @@ those of their own. L2 regularization, quadratic features, 300 or 20000 steps,
 and recovering missing Astronomy scores from Defense Against the Dark Arts did
 not improve the result.
 
+All four optimizers reach the same cross-validation accuracy, 98.19%, and
+almost the same cost.
+
 ### Speed
 
 One run of each program on the full dataset, on a 42 workstation:
@@ -189,11 +226,13 @@ One run of each program on the full dataset, on a 42 workstation:
 |---|---|
 | `describe`, `histogram`, `scatter_plot`, `logreg_predict` | 10 ms or less |
 | `pair_plot` | about 150 ms |
-| `logreg_train` | about 200 ms |
+| `logreg_train` with `batch` | about 200 ms |
+| `logreg_train` with `sgd`, `minibatch` or `adam` | about 25 ms |
 
 ### Reliability
 
-- Training has no random part: the same file gives the same weights.
+- Training is reproducible: the same file and optimizer give the same weights.
+  The shuffling uses a generator with a fixed seed.
 - Missing files, malformed CSV lines, unusable datasets and invalid weights
   files stop the program with an error message and a non-zero exit status.
 
@@ -216,9 +255,11 @@ One run of each program on the full dataset, on a 42 workstation:
 ## Testing strategy
 
 - **Accuracy:** `tests/crossval.sh datasets/dataset_train.csv` runs the 5-fold
-  cross-validation above with the real programs.
+  cross-validation above with the real programs. An optimizer can be given as a
+  second argument.
 - **Statistics:** every value printed by `describe` was compared with Python's
-  `statistics` module, on the real dataset and on a synthetic one.
+  `statistics` module, on the real dataset and on a synthetic one. The bonus
+  statistics were compared with pandas on the real dataset.
 - **Memory:** all programs ran under Valgrind without any error or leak.
 - **Error handling:** missing, empty and malformed files, a dataset without
   houses, and a wrong weights file were tried by hand.

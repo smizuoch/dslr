@@ -14,7 +14,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-#define N_STATS 8
+#define N_STATS 14
 
 /* Fills the N_STATS values of one column, in the order of the printed rows. */
 static void	compute(const t_table *t, size_t col, double *stat)
@@ -30,6 +30,12 @@ static void	compute(const t_table *t, size_t col, double *stat)
 	stat[5] = stat_percentile(s.v, s.n, 0.50);
 	stat[6] = stat_percentile(s.v, s.n, 0.75);
 	stat[7] = stat_max(s.v, s.n);
+	stat[8] = t->rows - s.n;
+	stat[9] = stat[2] * stat[2];
+	stat[10] = stat[7] - stat[3];
+	stat[11] = stat[6] - stat[4];
+	stat[12] = stat_skewness(s.v, s.n);
+	stat[13] = stat_kurtosis(s.v, s.n);
 	free(s.v);
 }
 
@@ -47,7 +53,7 @@ static void	print_header(const t_table *t, const size_t *col, size_t n)
 {
 	size_t	i;
 
-	printf("%-5s", "");
+	printf("%-9s", "");
 	i = 0;
 	while (i < n)
 	{
@@ -61,14 +67,15 @@ static void	print_stats(const t_table *t, const size_t *col, size_t n,
 	const double *stat)
 {
 	static const char	*name[N_STATS] = {
-		"Count", "Mean", "Std", "Min", "25%", "50%", "75%", "Max"};
+		"Count", "Mean", "Std", "Min", "25%", "50%", "75%", "Max",
+		"Missing", "Variance", "Range", "IQR", "Skewness", "Kurtosis"};
 	size_t				k;
 	size_t				i;
 
 	k = 0;
 	while (k < N_STATS)
 	{
-		printf("%-5s", name[k]);
+		printf("%-9s", name[k]);
 		i = 0;
 		while (i < n)
 		{

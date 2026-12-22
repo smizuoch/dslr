@@ -96,6 +96,10 @@ double		stat_min(const double *v, size_t n);
 double		stat_max(const double *v, size_t n);
 double		stat_percentile(const double *sorted, size_t n, double p);
 
+/* stats_shape.c */
+double		stat_skewness(const double *v, size_t n);
+double		stat_kurtosis(const double *v, size_t n);
+
 /* stats_compare.c */
 double		stat_pearson(const t_table *t, size_t a, size_t b);
 double		stat_ks(const t_sample *a, const t_sample *b);
