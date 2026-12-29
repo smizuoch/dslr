@@ -25,7 +25,7 @@ typedef struct s_box
 	double	h;
 }	t_box;
 
-/* Where and how to write a text. anchor is "start" or "middle". */
+/* Where and how to write a text. anchor is "start", "middle" or "end". */
 typedef struct s_text
 {
 	double	x;
@@ -56,6 +56,10 @@ const char	*tr(const char *text);
 /* svg_util.c */
 const char	*svg_color(size_t house);
 void		svg_show(const char *path);
+
+/* svg_axis.c */
+void		svg_ticks_x(FILE *f, t_range r, t_box b, double size);
+void		svg_ticks_y(FILE *f, t_range r, t_box b, double size);
 
 /* svg_histogram.c, svg_scatter.c */
 void		svg_histogram(FILE *f, const t_table *t, size_t col, t_box b);

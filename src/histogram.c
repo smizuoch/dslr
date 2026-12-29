@@ -89,6 +89,7 @@ static void	draw(FILE *f, const t_table *t, size_t i, bool highlight)
 		t->header[col[i]]);
 	svg_histogram(f, t, col[i], b);
 	svg_frame(f, b, highlight);
+	svg_ticks_x(f, range_get(t, col[i]), b, 10);
 	free(col);
 }
 

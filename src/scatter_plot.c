@@ -48,15 +48,20 @@ static double	most_similar(const t_table *t, const size_t *col, size_t n,
 
 static void	draw(const t_table *t, const t_scatter *p)
 {
-	FILE	*f;
+	FILE		*f;
+	const t_box	b = p->box;
 
-	f = svg_open(OUT, 820, 630);
+	f = svg_open(OUT, 820, 640);
 	svg_legend(f, t, 60, 28);
 	svg_scatter(f, t, p);
-	svg_frame(f, p->box, false);
-	svg_text(f, (t_text){420, 608, 15, "middle"}, t->header[p->cx]);
-	fputs("<g transform=\"rotate(-90 40 320)\">", f);
-	svg_text(f, (t_text){40, 320, 15, "middle"}, t->header[p->cy]);
+	svg_frame(f, b, false);
+	svg_ticks_x(f, range_get(t, p->cx),
+		(t_box){b.x + p->dot, b.y, b.w - 2 * p->dot, b.h}, 11);
+	svg_ticks_y(f, range_get(t, p->cy),
+		(t_box){b.x, b.y + p->dot, b.w, b.h - 2 * p->dot}, 11);
+	svg_text(f, (t_text){420, 622, 15, "middle"}, t->header[p->cx]);
+	fputs("<g transform=\"rotate(-90 22 320)\">", f);
+	svg_text(f, (t_text){22, 320, 15, "middle"}, t->header[p->cy]);
 	fputs("</g>\n", f);
 	svg_close(f, OUT);
 	svg_show(OUT);
