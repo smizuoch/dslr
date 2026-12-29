@@ -30,8 +30,8 @@
 
 - Linux、`cc` として使えるC11対応コンパイラ、`make`
 - グラフを見るためのSVGビューア（ウェブブラウザなど）
-- 課題で配布される `dataset_train.csv` と `dataset_test.csv`。このリポジトリには
-  含まれていません。以下の例では `datasets/` に置いてあるものとします。
+- 課題で配布される `dataset_train.csv` と `dataset_test.csv`。`datasets/` に
+  入っています。
 
 ### コンパイル
 

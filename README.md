@@ -30,8 +30,8 @@ The statistics, the training and the plots are all implemented by hand.
 
 - Linux, a C11 compiler available as `cc`, and `make`
 - An SVG viewer, such as a web browser, to look at the plots
-- `dataset_train.csv` and `dataset_test.csv`, provided with the subject. They
-  are not in this repository; the examples below expect them in `datasets/`.
+- `dataset_train.csv` and `dataset_test.csv`, provided with the subject and
+  included in `datasets/`
 
 ### Compilation
 
