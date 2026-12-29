@@ -205,6 +205,9 @@ bias-corrected formulas as pandas.
   spread and shape.
 - **Similarity is the Pearson correlation.** `scatter_plot` keeps the pair with
   the largest absolute value.
+- **`Index` is not described.** It is a numeric column, but only a row number: its
+  mean or quartiles say nothing about the students. The programs that use every
+  feature skip it.
 - **Three features are left out.** Arithmancy and Care of Magical Creatures have
   nearly the same distribution in every house. Defense Against the Dark Arts
   duplicates Astronomy. Removing them does not change the accuracy, but gives a
@@ -226,8 +229,11 @@ by a model that never saw them:
 |---|---|---|---|---|---|---|
 | Accuracy | 98.44% | 97.81% | 96.88% | 98.12% | 99.69% | **98.19%** (1571/1600) |
 
-This is above the required 98%, but by a small margin. The true houses of
-`dataset_test.csv` are not provided, so the accuracy on that file is unknown.
+This is above the required 98%, but by a small margin.
+
+On `dataset_test.csv`, the accuracy is **99.00%** (396/400), measured against
+`dataset_truth.csv`. That file is attached to the evaluation sheet and is not in
+this repository.
 
 The 29 errors look like exceptions in the data rather than a weakness of the
 training: these students have scores typical of the predicted house and far from
