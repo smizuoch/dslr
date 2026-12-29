@@ -50,6 +50,9 @@ void		svg_text(FILE *f, t_text at, const char *text);
 void		svg_frame(FILE *f, t_box b, bool highlight);
 void		svg_legend(FILE *f, const t_table *t, double x, double y);
 
+/* lang.c */
+const char	*tr(const char *text);
+
 /* svg_util.c */
 const char	*svg_color(size_t house);
 void		svg_show(const char *path);

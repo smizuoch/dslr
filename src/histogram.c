@@ -54,14 +54,15 @@ static size_t	most_homogeneous(const t_table *t, const size_t *col, size_t n)
 	double	score;
 	size_t	i;
 
-	printf("Largest gap between two houses (KS distance, 0 = identical):\n");
+	printf("%s:\n",
+		tr("Largest gap between two houses (KS distance, 0 = identical)"));
 	best = 0;
 	best_score = 2;
 	i = 0;
 	while (i < n)
 	{
 		score = heterogeneity(t, col[i]);
-		printf("  %-30s %.3f\n", t->header[col[i]], score);
+		printf("  %.3f  %s\n", score, tr(t->header[col[i]]));
 		if (score < best_score)
 		{
 			best_score = score;
@@ -69,7 +70,7 @@ static size_t	most_homogeneous(const t_table *t, const size_t *col, size_t n)
 		}
 		i++;
 	}
-	printf("Most homogeneous course: %s\n", t->header[col[best]]);
+	printf("%s: %s\n", tr("Most homogeneous course"), tr(t->header[col[best]]));
 	return (best);
 }
 

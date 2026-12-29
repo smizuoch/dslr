@@ -16,6 +16,14 @@
 #include <sys/wait.h>
 #include <unistd.h>
 
+#ifdef __APPLE__
+# define OPENER "open"
+# define NEEDS_DISPLAY false
+#else
+# define OPENER "xdg-open"
+# define NEEDS_DISPLAY true
+#endif
+
 const char	*svg_color(size_t house)
 {
 	static const char	*color[6] = {
@@ -29,14 +37,14 @@ void	svg_show(const char *path)
 {
 	pid_t	pid;
 
-	printf("Plot written to %s\n", path);
+	printf("%s %s\n", tr("Plot written to"), path);
 	fflush(stdout);
-	if (getenv("DSLR_NO_OPEN") || !getenv("DISPLAY"))
+	if (getenv("DSLR_NO_OPEN") || (NEEDS_DISPLAY && !getenv("DISPLAY")))
 		return ;
 	pid = fork();
 	if (pid == 0)
 	{
-		execlp("xdg-open", "xdg-open", path, (char *) NULL);
+		execlp(OPENER, OPENER, path, (char *) NULL);
 		_exit(127);
 	}
 	if (pid > 0)

@@ -80,8 +80,8 @@ int	main(int ac, char **av)
 		die(av[1], "needs at least two features");
 	p = (t_scatter){col[0], col[1], {60, 60, 720, 520}, 5};
 	r = most_similar(&t, col, n, &p);
-	printf("Most similar features: %s / %s (correlation %.4f)\n",
-		t.header[p.cx], t.header[p.cy], r);
+	printf("%s: %s / %s (%s %.4f)\n", tr("Most similar features"),
+		tr(t.header[p.cx]), tr(t.header[p.cy]), tr("correlation"), r);
 	draw(&t, &p);
 	free(col);
 	table_free(&t);

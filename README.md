@@ -62,7 +62,27 @@ make re       # rebuild everything
 
 Output files are written in the current directory. Each plot program writes an
 SVG file (`histogram.svg`, `scatter_plot.svg`, `pair_plot.svg`) and opens it
-with `xdg-open`. Set `DSLR_NO_OPEN=1` to only write the file.
+with `xdg-open` (`open` on macOS). Set `DSLR_NO_OPEN=1` to only write the file,
+and `DSLR_LANG=ja` to get the plots in Japanese.
+
+### Shortcuts
+
+These build what they need, then run it on the files in `datasets/`:
+
+```sh
+make stats      # describe
+make hist       # histogram
+make scatter    # scatter_plot
+make pair       # pair_plot
+make plots      # the three plots
+make train      # logreg_train, with an optional OPTIM=adam
+make predict    # logreg_predict, after training if there is no weights.csv
+make crossval   # 5-fold cross-validation
+make help       # list the shortcuts
+```
+
+Add `ja` to see the plots in Japanese, for example `make hist ja`. Use
+`TRAIN_CSV=` and `TEST_CSV=` for files stored elsewhere.
 
 ## Example usage
 

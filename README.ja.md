@@ -62,8 +62,27 @@ make re       # すべてビルドし直す
 
 出力ファイルはカレントディレクトリに作られます。グラフのプログラムはそれぞれ
 SVGファイル（`histogram.svg`、`scatter_plot.svg`、`pair_plot.svg`）を書き出し、
-`xdg-open` で開きます。ファイルの書き出しだけにしたい場合は、`DSLR_NO_OPEN=1` を
-設定してください。
+`xdg-open`（macOSでは `open`）で開きます。ファイルの書き出しだけにしたい場合は
+`DSLR_NO_OPEN=1` を、グラフを日本語にしたい場合は `DSLR_LANG=ja` を設定してください。
+
+### ショートカット
+
+必要なものをビルドしてから、`datasets/` のファイルに対して実行します。
+
+```sh
+make stats      # describe
+make hist       # histogram
+make scatter    # scatter_plot
+make pair       # pair_plot
+make plots      # 3つのグラフすべて
+make train      # logreg_train（OPTIM=adam などで手法を指定可）
+make predict    # logreg_predict（weights.csv がなければ先に学習）
+make crossval   # 5分割交差検証
+make help       # ショートカットの一覧
+```
+
+`make hist ja` のように `ja` を付けると、グラフが日本語になります。別の場所にある
+ファイルは `TRAIN_CSV=` と `TEST_CSV=` で指定できます。
 
 ## 実行例
 

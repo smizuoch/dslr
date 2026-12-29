@@ -33,6 +33,7 @@ void	svg_text(FILE *f, t_text at, const char *text)
 {
 	fprintf(f, "<text x=\"%.1f\" y=\"%.1f\" font-size=\"%g\" "
 		"text-anchor=\"%s\">", at.x, at.y, at.size, at.anchor);
+	text = tr(text);
 	while (*text)
 	{
 		if (*text == '&')
@@ -67,7 +68,7 @@ void	svg_legend(FILE *f, const t_table *t, double x, double y)
 		fprintf(f, "<rect x=\"%.1f\" y=\"%.1f\" width=\"12\" height=\"12\" "
 			"fill=\"%s\"/>\n", x, y - 11, svg_color(h));
 		svg_text(f, (t_text){x + 17, y, 13, "start"}, t->house[h]);
-		x += 120;
+		x += 140;
 		h++;
 	}
 }
